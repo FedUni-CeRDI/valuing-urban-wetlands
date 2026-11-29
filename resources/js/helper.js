@@ -1,5 +1,12 @@
 let filterOffFlag=true;
 let alertCount=0;
+export function threatenedStatus(specie){
+    const conservation = specie?.conservation;
+    if (conservation === null || conservation === undefined) {
+        return 'Unknown';
+    }
+    return Object.keys(conservation).length > 0 ? 'Yes' : 'No';
+}
 export function openPanel(){
     document.getElementById(
         "aurin-sidebar").style.display = "block";
