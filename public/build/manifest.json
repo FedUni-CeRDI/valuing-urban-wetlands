@@ -28,7 +28,7 @@
     "src": "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff2"
   },
   "resources/js/app.js": {
-    "file": "assets/app-UbwINoFn.js",
+    "file": "assets/app-Kc83lj8k.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -41,7 +41,7 @@
       "_plotly-CXwKH2De.js"
     ],
     "css": [
-      "assets/app-BZAAa5Pb.css"
+      "assets/app-BImKLdX2.css"
     ],
     "assets": [
       "assets/bootstrap-icons-BtvjY1KL.woff2",
@@ -49,7 +49,7 @@
     ]
   },
   "resources/js/helper.js": {
-    "file": "assets/helper-COFTH6Y6.js",
+    "file": "assets/helper-DxcAt4WF.js",
     "name": "helper",
     "src": "resources/js/helper.js",
     "isEntry": true

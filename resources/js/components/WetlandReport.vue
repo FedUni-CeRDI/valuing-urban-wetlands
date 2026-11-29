@@ -155,7 +155,7 @@ import LandUseChart from './LandUseChart.vue';
 import SeasonalCountsChart from './SeasonalCountsChart.vue';
 import {getNumericFeatureId} from './ol-helpers';
 import geoserverMixin from './geoserver-mixin';
-import {openPanel} from '../helper.js';
+import {openPanel, threatenedStatus} from '../helper.js';
 import {mapActions, mapMutations, mapState} from 'vuex';
 import SpeciesList from './SpeciesList.vue';
 
@@ -235,7 +235,7 @@ export default {
         let tmpArray = [];
         if (self.alaWaterbirdSpecies) {
           for (const specie of self.alaWaterbirdSpecies) {
-            if (Object.keys(specie.conservation).length > 0) {
+            if (threatenedStatus(specie) === 'Yes') {
               tmpArray.push(specie);
             }
           }
@@ -247,7 +247,7 @@ export default {
             let tmpArray = [];
             if (self.alaFrogSpecies) {
               for (const specie of self.alaFrogSpecies) {
-                if (Object.keys(specie.conservation ?? {}).length > 0) {
+                if (threatenedStatus(specie) === 'Yes') {
                   tmpArray.push(specie);
                 }
               }
