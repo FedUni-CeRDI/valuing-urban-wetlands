@@ -1,6 +1,7 @@
 # Dependencies
 - Spatial delivery is reliant on GeoServer with a PostGIS database store
-- PHP 8.2
+- PHP 8.4
+- Node.js 22.13 or later
 
 # Deployment
 ## Create database
@@ -15,18 +16,25 @@
 - Provide a valid GOOGLE_ANALYTICS_KEY
 - Provide connection details to database
 
+## Install dependencies and build assets
+```bash
+composer install
+npm ci
+npm run build
+```
+
 ## Run setup commands
 ```bash
-php8.2 artisan key:generate
-php8.2 artisan storage:link
+php8.4 artisan key:generate
+php8.4 artisan storage:link
 ```
 
 ## Run local file cache commands
 Below console commands should to be run to generate needed cache files.
 
 ```bash
-php8.2 artisan frog:info
-php8.2 artisan waterbird:info
+php8.4 artisan frog:info
+php8.4 artisan waterbird:info
 ```
 
 ## Run database seeder
@@ -34,7 +42,7 @@ php8.2 artisan waterbird:info
 
 > **Warning**: This will take around an hour to run
 ```bash
-php8.2 artisan migrate --step
+php8.4 artisan migrate --step
 ```
 
 

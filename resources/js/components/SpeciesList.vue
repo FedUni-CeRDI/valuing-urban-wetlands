@@ -1,6 +1,6 @@
 <script>
 import {Modal} from 'bootstrap';
-import {isArray} from 'lodash';
+import {threatenedStatus} from '../helper.js';
 
 export default {
     name: 'SpeciesList',
@@ -28,7 +28,7 @@ export default {
             this.visible ? this.modal.show() : this.modal.hide();
         },
         isThreatened(specie) {
-            return !isArray(specie.conservation) ? 'Yes' : 'No';
+            return threatenedStatus(specie);
         },
         commonNames(specie) {
             let commonNames;
@@ -71,7 +71,7 @@ export default {
                             <tr v-for="(specie) in speciesList">
                                 <td>
                                     <a :href="specie.guid"
-                                       target="_blank">{{ specie.scientific_name }}</a> <a v-if="isThreatened(specie)"
+                                       target="_blank">{{ specie.scientific_name }}</a> <a v-if="isThreatened(specie) === 'Yes'"
                                     :href="'https://bie.ala.org.au/species/' + specie.guid" target="_blank"><i
                                     class="bi bi-box-arrow-up-right"></i></a>
                                   <a v-else
